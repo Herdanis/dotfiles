@@ -8,3 +8,4 @@ opencode.json
 /.serena
 /.config/opencode
 /.config/herdr/release-notes.json
+/.config/herdr/plugins/config/herdr-spreader/layouts
