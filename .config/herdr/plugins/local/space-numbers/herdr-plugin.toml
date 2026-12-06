@@ -1,0 +1,14 @@
+id = "space-numbers"
+name = "Space Numbers"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Report 1-based workspace positions as $num for the expanded sidebar"
+
+[[startup]]
+command = ["./space-numbers", "--daemon"]
+
+[[actions]]
+id = "report"
+title = "Space Numbers: report now"
+contexts = ["global"]
+command = ["./space-numbers", "--once"]

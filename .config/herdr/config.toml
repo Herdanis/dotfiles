@@ -215,8 +215,12 @@ tab_bar_right = [
 ]
 # <<< herdr-radar tab-bar block
 
+hide_tab_bar_when_single_tab = true
+window_title = "{workspace} · {tab}"
+
 # Sidebar width (auto-scaled based on workspace names, this sets the default)
 sidebar_width = 20
+sidebar_start_collapsed = true
 
 # Minimum sidebar width when expanded (columns)
 # sidebar_min_width = 18
@@ -256,15 +260,16 @@ prompt_new_tab_name = false
 # pane_borders = true
 
 # Keep split panes visually separated instead of sharing divider borders.
-# pane_gaps = true
+pane_gaps = false
 
 # Show detected/reported agent labels in split pane borders when no manual pane name is set.
 show_agent_labels_on_pane_borders = true
-pane_borders = "always"
+pane_borders = "auto"
+pane_outer_borders = false
 
 # Agent panel ordering: "spaces" (grouped by space) or "priority" (attention queue).
 # "workspaces" is accepted as an alias for "spaces".
-# agent_panel_sort = "spaces"
+agent_panel_sort = "priority"
 
 # Accent color for highlights, borders, and navigation UI.
 # Accepts: hex (#89b4fa), named colors (cyan, blue, magenta), or rgb(r,g,b)
@@ -748,6 +753,7 @@ kilo = [
 row_gap = 0
 rows = [
   [
+    { token = "$num", fg = "#8b8e9c", bold = true, dim = false },
     { token = "$space_blocked", fg = "#c04a4a", bold = true, dim = false },
     { token = "$space_working_claude", fg = "#d97757", bold = true, dim = false },
     { token = "$space_working_gemini", fg = "#4285f4", bold = true, dim = false },

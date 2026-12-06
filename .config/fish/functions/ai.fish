@@ -36,6 +36,8 @@ function ai
         set pane_id (echo $tab | jq -r '.result.root_pane.pane_id')
     end
 
+    ~/.local/bin/herdr-ws-bottom $ws_id >/dev/null 2>&1
+
     set -l suffix (herdr tab get $tab_id | jq -r '.result.tab.label')
     set -l agent_name "ai-$slug-$suffix"
     if herdr agent list | jq -e --arg n $agent_name '.result.agents[]? | select(.name == $n)' >/dev/null 2>&1

@@ -977,5 +977,42 @@
       "managed_path": "/Users/herdanis/.config/herdr/plugins/github/hhdebb.herdr-radar-afabda667cbe",
       "installed_unix_ms": 1790583879444
     }
+  },
+  {
+    "plugin_id": "space-numbers",
+    "name": "Space Numbers",
+    "version": "0.1.0",
+    "min_herdr_version": "0.7.0",
+    "description": "Report 1-based workspace positions as $num for the expanded sidebar",
+    "manifest_path": "/Users/herdanis/.dotfiles/.config/herdr/plugins/local/space-numbers/herdr-plugin.toml",
+    "plugin_root": "/Users/herdanis/.dotfiles/.config/herdr/plugins/local/space-numbers",
+    "enabled": true,
+    "startup": [
+      {
+        "command": [
+          "./space-numbers",
+          "--daemon"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "report",
+        "title": "Space Numbers: report now",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "./space-numbers",
+          "--once"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "local"
+    },
+    "warnings": [
+      "manifest does not declare platforms; platform support unknown"
+    ]
   }
 ]
