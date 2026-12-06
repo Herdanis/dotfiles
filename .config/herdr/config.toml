@@ -92,7 +92,8 @@ next_workspace = "prefix+alt+j"
 # next_agent = ""         # optional, unset by default
 # focus_agent = ""        # optional indexed binding, e.g. "prefix+alt+1..9"
 # remote_image_paste = "ctrl+v" # only active in herdr --remote; empty disables raw-key image paste
-# new_tab = "prefix+c"
+# prefix+c = workspace root tab; shift+c = follow (herdr default).
+new_tab = "prefix+shift+c"
 # rename_tab = "prefix+shift+t"
 rename_tab = "prefix+,"
 # previous_tab = "prefix+p"
@@ -100,6 +101,9 @@ rename_tab = "prefix+,"
 # switch_tab = "prefix+1..9"
 # switch_workspace = ""   # optional indexed binding, e.g. "prefix+shift+1..9"
 switch_workspace = "prefix+shift+1..9"
+# Reorder tabs like tmux prefix+H/L (shift+hjkl stays pane swap).
+move_tab_previous = "prefix+shift+left"
+move_tab_next = "prefix+shift+right"
 # close_tab = "prefix+shift+x"
 close_tab = "prefix+&"
 # rename_pane = "prefix+shift+p"
@@ -244,7 +248,7 @@ sidebar_max_width = 30
 
 # Ask for a tab name before creating a new tab.
 # Set false to create tabs immediately with generated names.
-# prompt_new_tab_name = true
+prompt_new_tab_name = false
 
 # Draw borders around split panes.
 # pane_borders = true
@@ -361,6 +365,21 @@ command = "herdr-nvim-nav.up"
 key = "ctrl+l"
 type = "plugin_action"
 command = "herdr-nvim-nav.right"
+
+# Floating scratch shell (tmux-floax parity).
+[[keys.command]]
+key = "alt+p"
+type = "popup"
+command = "fish"
+width = "80%"
+height = "80%"
+description = "floating scratch pane (tmux-floax parity)"
+
+[[keys.command]]
+key = "prefix+c"
+type = "shell"
+command = "~/.local/bin/herdr-tab-root"
+description = "new tab at workspace root"
 
 # >>> herdr-radar theme block
 [theme.custom]

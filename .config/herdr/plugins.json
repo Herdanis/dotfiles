@@ -498,6 +498,50 @@
     }
   },
   {
+    "plugin_id": "herdr-spreader",
+    "name": "Spreader",
+    "version": "0.1.0",
+    "min_herdr_version": "0.7.0",
+    "description": "Apply tmuxinator-style project layouts from YAML",
+    "manifest_path": "/Users/herdanis/.dotfiles/.config/herdr/plugins/github-installations/herdr-spreader-f248c87aa2e2/81162-0/checkout/herdr-plugin.toml",
+    "plugin_root": "/Users/herdanis/.dotfiles/.config/herdr/plugins/github-installations/herdr-spreader-f248c87aa2e2/81162-0/checkout",
+    "enabled": true,
+    "platforms": [
+      "linux",
+      "macos"
+    ],
+    "build": [
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--release"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "apply",
+        "title": "Apply layout",
+        "contexts": [
+          "workspace"
+        ],
+        "command": [
+          "./target/release/herdr-spreader",
+          "apply"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "yuk1ty",
+      "repo": "herdr-spreader",
+      "resolved_commit": "1e2d1b082e6436a280594da15eecf228b17f45b5",
+      "managed_path": "/Users/herdanis/.config/herdr/plugins/github-installations/herdr-spreader-f248c87aa2e2/81162-0/checkout",
+      "installed_unix_ms": 1796521169811
+    }
+  },
+  {
     "plugin_id": "herdr.auto-title",
     "name": "Auto Title",
     "version": "0.13.0",
