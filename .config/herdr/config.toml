@@ -158,13 +158,12 @@ type = "pane"
 command = "lazygit"
 description = "run lazygit"
 
-# tmux '|': stacked split with small bottom pane (-l 10). Keybinds split 50/50,
-# so this shells out to the CLI. ponytail: ratio 0.15 assumes --ratio sizes the
-# NEW pane; if the bottom ends up big, flip to 0.85.
+# tmux '|': small bottom pane. type=shell gets HERDR_ACTIVE_PANE_ID, not
+# HERDR_PANE_ID, so no --current. Ratio 0.85 keeps the new bottom pane small.
 [[keys.command]]
 key = "prefix+|"
 type = "shell"
-command = "herdr pane split --current --direction down --ratio 0.15 --no-focus"
+command = "herdr pane split --pane \"$HERDR_ACTIVE_PANE_ID\" --direction down --ratio 0.85 --no-focus"
 description = "split: small bottom command pane"
 
 # herdr-nvim sidebar (chmarax.herdr-nvim). prefix+e free since edit_scrollback

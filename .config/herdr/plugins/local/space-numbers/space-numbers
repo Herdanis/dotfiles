@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Report the 1-based sidebar position of every herdr workspace as $num."""
+"""Report sidebar positions as $num and keep ai-* workspaces at the bottom."""
 import fcntl
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -12,6 +13,7 @@ BIN = os.environ.get("HERDR_BIN_PATH") or shutil.which("herdr") or "/opt/homebre
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOCK = os.path.join(HERE, ".space-numbers.lock")
 SOURCE = "space-numbers"
+SOCKET_PATH = os.environ.get("HERDR_SOCKET_PATH") or os.path.expanduser("~/.config/herdr/herdr.sock")
 
 
 def call(*args):
@@ -24,16 +26,65 @@ def call(*args):
         return None
 
 
-def once():
+def socket_call(method, params):
+    try:
+        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        sock.settimeout(5)
+        sock.connect(SOCKET_PATH)
+        sock.sendall((json.dumps({"id": "space-numbers", "method": method, "params": params}) + "\n").encode())
+        data = b""
+        while b"\n" not in data:
+            chunk = sock.recv(65536)
+            if not chunk:
+                break
+            data += chunk
+        sock.close()
+        return json.loads(data.split(b"\n")[0])
+    except Exception:
+        return None
+
+
+def workspaces():
     data = call("workspace", "list")
     if not data:
-        return
-    workspaces = data.get("result", {}).get("workspaces", [])
-    for index, workspace in enumerate(workspaces, 1):
+        return []
+    return data.get("result", {}).get("workspaces", [])
+
+
+def ai_last(items):
+    labels = {w.get("workspace_id"): w.get("label", "") for w in items}
+    current = [w.get("workspace_id") for w in items]
+    desired = [wid for wid in current if not labels[wid].lower().startswith("ai-")]
+    desired += [wid for wid in current if labels[wid].lower().startswith("ai-")]
+    if current == desired:
+        return False
+    for index, wid in enumerate(desired):
+        if current[index] == wid:
+            continue
+        position = current.index(wid)
+        reply = socket_call("workspace.move", {"workspace_id": wid, "insert_index": index})
+        if not reply or "error" in reply:
+            return False
+        current.pop(position)
+        current.insert(index, wid)
+    return True
+
+
+def report(items):
+    for index, workspace in enumerate(items, 1):
         if str(workspace.get("tokens", {}).get("num")) == str(index):
             continue
         call("workspace", "report-metadata", workspace["workspace_id"],
              "--source", SOURCE, "--token", f"num={index}")
+
+
+def once():
+    items = workspaces()
+    if not items:
+        return
+    if ai_last(items):
+        items = workspaces()
+    report(items)
 
 
 def daemon():
