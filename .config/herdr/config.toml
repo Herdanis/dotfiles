@@ -320,6 +320,7 @@ enabled = true
 # manage_ssh_config = true
 
 [experimental]
+kitty_graphics = true
 # Allow launching herdr from inside a herdr-managed pane.
 # allow_nested = false
 # Experimental local Kitty graphics rendering for attached clients.
@@ -371,15 +372,6 @@ command = "herdr-nvim-nav.up"
 key = "ctrl+l"
 type = "plugin_action"
 command = "herdr-nvim-nav.right"
-
-# Floating scratch shell (tmux-floax parity).
-[[keys.command]]
-key = "alt+p"
-type = "popup"
-command = "fish"
-width = "80%"
-height = "80%"
-description = "floating scratch pane (tmux-floax parity)"
 
 [[keys.command]]
 key = "prefix+c"
